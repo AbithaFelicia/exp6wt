@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Cake Order Calculator</title>
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #fff0f5;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+        }
+        .container {
+            background-color: #ffffff;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+            width: 400px;
+            text-align: center;
+        }
+        h2 {
+            color: #d2691e;
+        }
+        select, input[type="number"], button {
+            padding: 10px;
+            margin: 10px 0;
+            width: 90%;
+            border-radius: 5px;
+            border: 1px solid #ccc;
+        }
+        button {
+            cursor: pointer;
+            background-color: #d2691e;
+            color: white;
+            border: none;
+        }
+        button:hover {
+            background-color: #a0522d;
+        }
+        .total {
+            margin-top: 20px;
+            font-size: 18px;
+            font-weight: bold;
+        }
+        .addons {
+            text-align: left;
+            margin-left: 5%;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h2>Cake Order Calculator</h2>
+
+        <label>Cake Type:</label><br>
+        <select id="cakeType">
+            <option value="500">Chocolate - $500</option>
+            <option value="400">Vanilla - $400</option>
+            <option value="600">Red Velvet - $600</option>
+        </select><br>
+
+        <label>Quantity:</label><br>
+        <input type="number" id="quantity" value="1" min="1"><br>
+
+        <div class="addons">
+            <label>Add-ons:</label><br>
+            <input type="checkbox" class="addon" value="50" id="candles"> Candles (+$50)<br>
+            <input type="checkbox" class="addon" value="100" id="greeting"> Greeting Card (+$100)<br>
+        </div>
+
+        <button id="calculate">Calculate Total</button>
+
+        <div class="total" id="totalAmount">Total: $0</div>
+    </div>
+
+    <script>
+        $(document).ready(function(){
+            $("#calculate").click(function(){
+                let cakePrice = parseFloat($("#cakeType").val());
+                let quantity = parseInt($("#quantity").val());
+                let total = cakePrice * quantity;
+
+                $(".addon:checked").each(function(){
+                    total += parseFloat($(this).val());
+                });
+
+                $("#totalAmount").text("Total: $" + total);
+            });
+        });
+    </script>
+</body>
+</html>
